@@ -1,0 +1,10 @@
+OtO Smart Sprinkler for Home Assistant (unofficial)
+
+This integration contains code ported from homebridge-oto
+(https://github.com/jonnadul/homebridge-oto), Copyright jonnadul,
+licensed under the Apache License, Version 2.0. The OtO cloud endpoints,
+authentication flow and Firebase web key in custom_components/oto/const.py
+and api.py come from that project.
+
+Not affiliated with, endorsed by, or supported by OtO or Rain Bird.
+"OtO" and "Rain Bird" are trademarks of their respective owners.
