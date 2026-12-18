@@ -77,7 +77,8 @@ class OtoMapCard extends HTMLElement {
   }
 
   getGridOptions() {
-    return { columns: 12, rows: Math.ceil(this._config.height / 56) + 1, min_columns: 6 };
+    // "auto": the card grows when the Align panel opens instead of spilling over the next card
+    return { columns: "full", rows: "auto", min_columns: 6 };
   }
 
   set hass(hass) {
@@ -157,6 +158,7 @@ class OtoMapCard extends HTMLElement {
         button:disabled { opacity: .5; cursor: default; }
         .align { display: none; padding: 10px 16px 12px; border-top: 1px solid var(--divider-color, #ddd); font-size: 13px; }
         .align.on { display: block; }
+        .align button { padding: 6px 8px; min-width: 44px; }
         .align p { margin: 0 0 8px; color: var(--secondary-text-color); }
         .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
         .row label { min-width: 64px; color: var(--secondary-text-color); }
@@ -166,6 +168,7 @@ class OtoMapCard extends HTMLElement {
         .oto-label { background: rgba(255,255,255,.85); border: 0; box-shadow: none; padding: 1px 5px; font-size: 11px; font-weight: 600; color: #1d2b36; }
         .oto-label::before { display: none; }
         .oto-label.off { color: #7b858d; }
+        .far .oto-label { display: none; }
         .oto-active { animation: oto-pulse 1.6s ease-in-out infinite; }
         @keyframes oto-pulse { 50% { opacity: .45; } }
         .oto-dot { width: 14px; height: 14px; border-radius: 50%; background: #333; border: 2px solid #fff; box-shadow: 0 0 0 1px #0006; box-sizing: border-box; }
@@ -184,7 +187,7 @@ class OtoMapCard extends HTMLElement {
         <div class="note" id="note" hidden></div>
         <div class="align" id="align">
           <p>Drag the orange dot onto the spot where your OtO is mounted, then drag the arrow until the zones sit on the lawn and beds.
-             The grey dashed line is the wall the OtO is mounted on. Fine-tune with the buttons.</p>
+             The white dashed line is the wall the OtO is mounted on. Fine-tune with the buttons.</p>
           <div class="row"><label>Turn</label>
             <button data-rot="-5">⟲ 5°</button><button data-rot="-1">⟲ 1°</button><button data-rot="-0.2">⟲ 0.2°</button>
             <button data-rot="0.2">⟳ 0.2°</button><button data-rot="1">⟳ 1°</button><button data-rot="5">⟳ 5°</button>
@@ -241,6 +244,10 @@ class OtoMapCard extends HTMLElement {
     const c = this._hass.config;
     map.setView([c.latitude, c.longitude], 19);
     new ResizeObserver(() => map.invalidateSize()).observe(this._el.map);
+    // names only once zoomed in far enough to read them without piling up
+    const labels = () => this._el.map.classList.toggle("far", map.getZoom() < 20.5);
+    map.on("zoomend", labels);
+    labels();
   }
 
   // ---- drawing ----
