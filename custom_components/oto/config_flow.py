@@ -86,7 +86,7 @@ class OtoConfigFlow(ConfigFlow, domain=DOMAIN):
 class OtoOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            return self.async_create_entry(title="", data={**self.config_entry.options, **user_input})
         o = self.config_entry.options
         schema = vol.Schema(
             {

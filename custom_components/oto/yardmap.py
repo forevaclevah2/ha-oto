@@ -109,6 +109,57 @@ def fit_wall(points: list[tuple[float, float]]) -> tuple[float, float, int]:
     return best[1], max(best[0], 0.0), side
 
 
+def wall_line(points: list[tuple[float, float]]) -> dict[str, Any] | None:
+    """The fitted wall as a segment in the nozzle frame, a bit longer than the pins."""
+    if not points:
+        return None
+    tilt, off, side = fit_wall(points)
+    off += 0.05
+    th = math.radians(tilt)
+    ux, uy = math.sin(th), math.cos(th)
+    nx, ny = side * math.cos(th), -side * math.sin(th)
+    along = [x * ux + y * uy for x, y in points] + [0.0]
+    lo, hi = min(along) - 0.8, max(along) + 0.8
+    return {
+        "a": [round(nx * off + ux * hi, 3), round(ny * off + uy * hi, 3)],
+        "b": [round(nx * off + ux * lo, 3), round(ny * off + uy * lo, 3)],
+        "normal": [round(nx, 4), round(ny, 4)],
+    }
+
+
+def zone_features(zones: list[dict[str, Any]], events: list[dict[str, Any]], now: datetime, *, watering: bool) -> list[dict[str, Any]]:
+    """Zones as plain data for the map card: pins in meters (nozzle frame) plus status."""
+    active = active_zone_id(events, now) if watering else None
+    out = []
+    for z in sorted(zones, key=lambda z: -(area_m2(z) or 0)):
+        ps = pins_m(z)
+        if not ps:
+            continue
+        zid = z.get("zoneId")
+        hist = zone_history(events, zid)
+        disabled = bool(z.get("disabled"))
+        kind = {0: "area", 1: "line", 2: "spot"}.get(z.get("pathType"), "spot")
+        if kind == "area" and len(ps) < 3:
+            kind = "line" if len(ps) == 2 else "spot"
+        out.append({
+            "id": zid,
+            "name": z.get("zoneName") or "",
+            "kind": kind,
+            "pins": [[round(x, 3), round(y, 3)] for x, y in ps],
+            "color": ACTIVE if zid == active else ("none" if disabled else _shade(hist["last_done"], now)),
+            "active": zid == active,
+            "disabled": disabled,
+            "error": hist["last_status"] == "IRRIGATION_ERROR" and not disabled,
+            "last_done": hist["last_done"].isoformat() if hist["last_done"] else None,
+            "area_m2": area_m2(z),
+        })
+    return out
+
+
+def legend() -> list[dict[str, str]]:
+    return [{"color": c, "label": l} for _, c, l in SHADES] + [{"color": OLD[0], "label": OLD[1]}]
+
+
 def render_svg(
     zones: list[dict[str, Any]],
     events: list[dict[str, Any]],

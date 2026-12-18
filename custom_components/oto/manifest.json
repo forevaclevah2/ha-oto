@@ -5,10 +5,15 @@
     "@forevaclevah2"
   ],
   "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/forevaclevah2/ha-oto",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/forevaclevah2/ha-oto/issues",
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

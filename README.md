@@ -75,6 +75,40 @@ the OtO.
 
 Show it on a dashboard with a **Picture entity** card.
 
+## Satellite map card
+
+The integration also ships a dashboard card that draws your zones over satellite imagery.
+Nothing extra to install: it loads automatically once the integration is set up.
+
+```yaml
+type: custom:oto-map-card
+entity: image.your_oto_zone_map
+```
+
+| Option | Default | |
+|---|---|---|
+| `entity` | | Your OtO's zone map image entity |
+| `height` | `420` | Map height in pixels |
+| `labels` | `true` | Show zone names on the map |
+| `max_native_zoom` | detected | Deepest imagery zoom level to request. By default the card asks Esri which levels exist where your OtO is |
+
+**Lining it up.** The zones start out at your Home Assistant home location, facing north.
+An admin presses **Align**, then:
+
+1. Drags the orange dot onto the spot where the OtO is mounted.
+2. Drags the arrow until the zones sit on the lawn and beds. The dashed line is the wall the
+   OtO is mounted on, which usually makes this quick.
+3. Fine-tunes with the turn and move buttons, and the scale slider (90 to 110%) if the
+   imagery is a little off.
+4. Presses **Save**. The position and heading are stored in the integration, so every
+   dashboard and device uses them.
+
+Size needs no setting: pins are stored in meters, so the zones are drawn at true scale.
+Tap a zone to see when it was last watered.
+
+Imagery: Esri World Imagery, free with attribution, which the card shows. Your browser loads
+the tiles directly from Esri. No Google key is needed.
+
 ## Limits
 
 - Volumes are OtO's estimates (target depth × zone area), not metered water.

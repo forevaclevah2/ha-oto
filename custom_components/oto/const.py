@@ -30,3 +30,7 @@ STATUS_INTERVAL = timedelta(seconds=60)
 ZONE_REFRESH_EVERY = 15  # refresh zone list every N status polls
 EVENT_DAYS = 89  # history window fetched (API rejects ranges over 90 days)
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]  # wateringArray order, confirmed 2026-12-17
+
+# Satellite map card: where the OtO sits and which compass bearing its home direction faces.
+CONF_ANCHORS = "map_anchors"  # {device_id: {"lat", "lon", "bearing", "scale"}}
+STATIC_URL = "/oto_static"
