@@ -1,0 +1,731 @@
+[
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-05-20T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-20T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-20T10:05:00.000Z",
+    "end_timestamp": "2026-05-20T10:27:00.000Z",
+    "actual_runtime_min": 22.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 242.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-20T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-20T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-20T10:28:00.000Z",
+    "end_timestamp": "2026-05-20T10:40:00.000Z",
+    "actual_runtime_min": 12.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 90.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-5",
+    "zoneName": "Hedge",
+    "scheduledStart_timestamp": "2026-05-20T10:41:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-20T10:55:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-20T10:41:00.000Z",
+    "end_timestamp": "2026-05-20T10:55:00.000Z",
+    "actual_runtime_min": 14.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 112.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-05-21T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-21T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-21T10:05:00.000Z",
+    "end_timestamp": "2026-05-21T10:13:36.000Z",
+    "actual_runtime_min": 8.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 55.9
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-05-22T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-22T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-22T10:05:00.000Z",
+    "end_timestamp": "2026-05-22T10:26:12.000Z",
+    "actual_runtime_min": 21.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 233.2
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-22T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-22T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-22T10:28:00.000Z",
+    "end_timestamp": "2026-05-22T10:39:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-05-23T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-23T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-23T10:05:00.000Z",
+    "end_timestamp": "2026-05-23T10:14:00.000Z",
+    "actual_runtime_min": 9.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 58.5
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-6",
+    "zoneName": "Lemon tree",
+    "scheduledStart_timestamp": "2026-05-23T10:15:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-23T10:21:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-23T10:15:00.000Z",
+    "end_timestamp": "2026-05-23T10:21:00.000Z",
+    "actual_runtime_min": 6.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 54.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-24T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-24T10:17:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-24T10:05:00.000Z",
+    "end_timestamp": "2026-05-24T10:16:36.000Z",
+    "actual_runtime_min": 11.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 87.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-05-25T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-25T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-25T10:05:00.000Z",
+    "end_timestamp": "2026-05-25T10:26:12.000Z",
+    "actual_runtime_min": 21.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 233.2
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-25T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-25T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-25T10:28:00.000Z",
+    "end_timestamp": "2026-05-25T10:39:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-05-26T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-26T10:14:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-05-27T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-27T10:27:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-27T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-27T10:40:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-5",
+    "zoneName": "Hedge",
+    "scheduledStart_timestamp": "2026-05-27T10:41:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-27T10:55:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-05-28T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-28T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-28T10:05:00.000Z",
+    "end_timestamp": "2026-05-28T10:13:12.000Z",
+    "actual_runtime_min": 8.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 53.3
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-05-29T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-29T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-29T10:05:00.000Z",
+    "end_timestamp": "2026-05-29T10:27:00.000Z",
+    "actual_runtime_min": 22.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 242.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-29T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-29T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-29T10:28:00.000Z",
+    "end_timestamp": "2026-05-29T10:40:00.000Z",
+    "actual_runtime_min": 12.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 90.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-05-30T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-30T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-30T10:05:00.000Z",
+    "end_timestamp": "2026-05-30T10:13:36.000Z",
+    "actual_runtime_min": 8.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 55.9
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-6",
+    "zoneName": "Lemon tree",
+    "scheduledStart_timestamp": "2026-05-30T10:15:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-30T10:21:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-30T10:15:00.000Z",
+    "end_timestamp": "2026-05-30T10:20:36.000Z",
+    "actual_runtime_min": 5.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 50.4
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-05-31T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-05-31T10:17:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-05-31T10:05:00.000Z",
+    "end_timestamp": "2026-05-31T10:16:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-01T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-01T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-01T10:05:00.000Z",
+    "end_timestamp": "2026-06-01T10:27:00.000Z",
+    "actual_runtime_min": 22.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 242.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-01T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-01T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-01T10:28:00.000Z",
+    "end_timestamp": "2026-06-01T10:40:00.000Z",
+    "actual_runtime_min": 12.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 90.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-02T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-02T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-02T10:05:00.000Z",
+    "end_timestamp": "2026-06-02T10:13:36.000Z",
+    "actual_runtime_min": 8.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 55.9
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-03T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-03T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-03T10:05:00.000Z",
+    "end_timestamp": "2026-06-03T10:26:12.000Z",
+    "actual_runtime_min": 21.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 233.2
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-03T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-03T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-03T10:28:00.000Z",
+    "end_timestamp": "2026-06-03T10:39:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-5",
+    "zoneName": "Hedge",
+    "scheduledStart_timestamp": "2026-06-03T10:41:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-03T10:55:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-03T10:41:00.000Z",
+    "end_timestamp": "2026-06-03T10:54:12.000Z",
+    "actual_runtime_min": 13.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 105.6
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-04T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-04T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-04T10:05:00.000Z",
+    "end_timestamp": "2026-06-04T10:14:00.000Z",
+    "actual_runtime_min": 9.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 58.5
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-05T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-05T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-05T10:05:00.000Z",
+    "end_timestamp": "2026-06-05T10:26:36.000Z",
+    "actual_runtime_min": 21.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 237.6
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-05T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-05T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-05T10:28:00.000Z",
+    "end_timestamp": "2026-06-05T10:39:36.000Z",
+    "actual_runtime_min": 11.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 87.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-06T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-06T10:14:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-06T10:05:00.000Z",
+    "end_timestamp": "2026-06-06T10:13:12.000Z",
+    "actual_runtime_min": 8.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 53.3
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-6",
+    "zoneName": "Lemon tree",
+    "scheduledStart_timestamp": "2026-06-06T10:15:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-06T10:21:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-06T10:15:00.000Z",
+    "end_timestamp": "2026-06-06T10:20:12.000Z",
+    "actual_runtime_min": 5.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 46.8
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-07T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-07T10:17:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-07T10:05:00.000Z",
+    "end_timestamp": "2026-06-07T10:17:00.000Z",
+    "actual_runtime_min": 12.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 90.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-08T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-08T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-08T10:05:00.000Z",
+    "end_timestamp": "2026-06-08T10:26:36.000Z",
+    "actual_runtime_min": 21.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 237.6
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-08T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-08T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-08T10:28:00.000Z",
+    "end_timestamp": "2026-06-08T10:39:36.000Z",
+    "actual_runtime_min": 11.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 87.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-09T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-09T10:14:00.000Z",
+    "scheduleItemStatus": "IRRIGATION_ERROR",
+    "executed_timestamp": "2026-06-09T10:05:00.000Z",
+    "end_timestamp": "2026-06-09T10:06:00.000Z",
+    "actual_runtime_min": 0.8,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 0.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-10T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-10T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-10T10:05:00.000Z",
+    "end_timestamp": "2026-06-10T10:27:00.000Z",
+    "actual_runtime_min": 22.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 242.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-10T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-10T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-10T10:28:00.000Z",
+    "end_timestamp": "2026-06-10T10:40:00.000Z",
+    "actual_runtime_min": 12.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 90.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-5",
+    "zoneName": "Hedge",
+    "scheduledStart_timestamp": "2026-06-10T10:41:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-10T10:55:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-10T10:41:00.000Z",
+    "end_timestamp": "2026-06-10T10:55:00.000Z",
+    "actual_runtime_min": 14.0,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 112.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-11T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-11T10:14:00.000Z",
+    "scheduleItemStatus": "IRRIGATION_ERROR",
+    "executed_timestamp": "2026-06-11T10:05:00.000Z",
+    "end_timestamp": "2026-06-11T10:06:00.000Z",
+    "actual_runtime_min": 0.8,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 0.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-12T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-12T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-12T10:05:00.000Z",
+    "end_timestamp": "2026-06-12T10:26:12.000Z",
+    "actual_runtime_min": 21.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 233.2
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-12T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-12T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-12T10:28:00.000Z",
+    "end_timestamp": "2026-06-12T10:39:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-13T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-13T10:14:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-6",
+    "zoneName": "Lemon tree",
+    "scheduledStart_timestamp": "2026-06-13T10:15:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-13T10:21:00.000Z",
+    "scheduleItemStatus": "FORECAST_CANCELLED"
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-14T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-14T10:17:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-14T10:05:00.000Z",
+    "end_timestamp": "2026-06-14T10:16:36.000Z",
+    "actual_runtime_min": 11.6,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 87.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-15T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-15T10:27:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-15T10:05:00.000Z",
+    "end_timestamp": "2026-06-15T10:26:12.000Z",
+    "actual_runtime_min": 21.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 233.2
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "scheduledStart_timestamp": "2026-06-15T10:28:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-15T10:40:00.000Z",
+    "scheduleItemStatus": "DONE",
+    "executed_timestamp": "2026-06-15T10:28:00.000Z",
+    "end_timestamp": "2026-06-15T10:39:12.000Z",
+    "actual_runtime_min": 11.2,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 84.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "scheduledStart_timestamp": "2026-06-16T10:05:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-16T10:14:00.000Z",
+    "scheduleItemStatus": "IRRIGATION_ERROR",
+    "executed_timestamp": "2026-06-16T10:05:00.000Z",
+    "end_timestamp": "2026-06-16T10:06:00.000Z",
+    "actual_runtime_min": 0.8,
+    "irrigationQuantity": {
+      "path": {
+        "waterVolume_L": 0.0
+      }
+    }
+  },
+  {
+    "deviceId": "DEMO-0000-0000",
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "scheduledStart_timestamp": "2026-06-16T17:14:00.000Z",
+    "scheduledEnd_timestamp": "2026-06-16T17:34:00.000Z",
+    "executed_timestamp": "2026-06-16T17:14:00.000Z",
+    "scheduleItemStatus": "IN_PROGRESS"
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "zoneId": "demo-zone-1",
+    "zoneName": "Front lawn",
+    "pathType": 0,
+    "disabled": false,
+    "nozzleAngleCoords_cdeg": [
+      16458,
+      12883,
+      10276,
+      7091,
+      4581,
+      1447
+    ],
+    "throwDistanceCoords_cm": [
+      602,
+      1053,
+      1087,
+      1101,
+      1004,
+      640
+    ],
+    "wateringArray": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false
+    ],
+    "wateringQuantity": 12.7,
+    "rainIntelligence": true
+  },
+  {
+    "zoneId": "demo-zone-2",
+    "zoneName": "Rose bed",
+    "pathType": 0,
+    "disabled": false,
+    "nozzleAngleCoords_cdeg": [
+      17821,
+      17170,
+      16853,
+      17751
+    ],
+    "throwDistanceCoords_cm": [
+      960,
+      970,
+      704,
+      691
+    ],
+    "wateringArray": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "wateringQuantity": 10.0,
+    "rainIntelligence": true
+  },
+  {
+    "zoneId": "demo-zone-3",
+    "zoneName": "Vegetable beds",
+    "pathType": 0,
+    "disabled": false,
+    "nozzleAngleCoords_cdeg": [
+      1614,
+      3638,
+      2830,
+      1194
+    ],
+    "throwDistanceCoords_cm": [
+      791,
+      944,
+      1181,
+      1063
+    ],
+    "wateringArray": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "wateringQuantity": 8.0,
+    "rainIntelligence": true
+  },
+  {
+    "zoneId": "demo-zone-4",
+    "zoneName": "Side bed",
+    "pathType": 0,
+    "disabled": true,
+    "nozzleAngleCoords_cdeg": [
+      249,
+      1226,
+      870,
+      175
+    ],
+    "throwDistanceCoords_cm": [
+      691,
+      706,
+      991,
+      980
+    ],
+    "wateringArray": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "wateringQuantity": 8.0,
+    "rainIntelligence": true
+  },
+  {
+    "zoneId": "demo-zone-5",
+    "zoneName": "Hedge",
+    "pathType": 1,
+    "disabled": false,
+    "nozzleAngleCoords_cdeg": [
+      14549,
+      12943,
+      11288
+    ],
+    "throwDistanceCoords_cm": [
+      1165,
+      1165,
+      1183
+    ],
+    "wateringArray": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "wateringQuantity": 15.0,
+    "rainIntelligence": true
+  },
+  {
+    "zoneId": "demo-zone-6",
+    "zoneName": "Lemon tree",
+    "pathType": 2,
+    "disabled": false,
+    "nozzleAngleCoords_cdeg": [
+      15040
+    ],
+    "throwDistanceCoords_cm": [
+      1012
+    ],
+    "wateringArray": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "wateringQuantity": 20.0,
+    "rainIntelligence": true
+  }
+]

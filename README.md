@@ -103,6 +103,8 @@ Zones are shaded by how recently they were watered. The running zone is green, d
 zones are dashed, and a zone whose last run ended in an error has a red outline. Tap a zone
 to see when it was last watered.
 
+<img src="images/card-zone-popup.png" alt="Zone details popup" width="520">
+
 ### Lining it up
 
 Zones start at your Home Assistant home location, pointing north. OtO only knows angles
