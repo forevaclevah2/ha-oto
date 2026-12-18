@@ -1,0 +1,6 @@
+{
+  "idToken": "fake-id-token",
+  "refreshToken": "fake-refresh-token",
+  "localId": "testuid0000000000000000000001",
+  "expiresIn": "3600"
+}

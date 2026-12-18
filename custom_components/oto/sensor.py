@@ -1,18 +1,22 @@
+"""Run history, water estimate and zone sensors."""
+
 from __future__ import annotations
 
 from datetime import timedelta
 from typing import Any
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import EntityCategory, UnitOfVolume
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .const import DAY_NAMES
+from .coordinator import OtoConfigEntry
 from .entity import OtoEntity
 from .yardmap import active_zone_id, area_m2, zone_history
+
+PARALLEL_UPDATES = 0
 
 L_PER_GAL = 3.78541
 ZONE_TYPES = {0: "area", 1: "line", 2: "spot"}
@@ -34,19 +38,27 @@ def _summary(e: dict | None) -> dict[str, Any]:
         "zone": e.get("zoneName"),
         "status": e.get("scheduleItemStatus"),
         "type": e.get("scheduleItemType"),
-        "runtime_min": round(e["actual_runtime_min"], 1) if isinstance(e.get("actual_runtime_min"), (int, float)) else None,
+        "runtime_min": round(e["actual_runtime_min"], 1)
+        if isinstance(e.get("actual_runtime_min"), (int, float))
+        else None,
         "oto_estimated_gallons": _gal(e) if e.get("scheduleItemStatus") == "DONE" else None,
         "started": _ts(e),
         "ended": e.get("end_timestamp"),
     }
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
+async def async_setup_entry(hass: HomeAssistant, entry: OtoConfigEntry, add: AddEntitiesCallback) -> None:
     coord = entry.runtime_data
     ents: list[SensorEntity] = []
     for did, dev in coord.devices.items():
-        ents += [OtoLastStart(coord, did), OtoLastEnd(coord, did), OtoStatusRaw(coord, did),
-                 OtoLastRun(coord, did), OtoWater7d(coord, did), OtoWateringZone(coord, did)]
+        ents += [
+            OtoLastStart(coord, did),
+            OtoLastEnd(coord, did),
+            OtoStatusRaw(coord, did),
+            OtoLastRun(coord, did),
+            OtoWater7d(coord, did),
+            OtoWateringZone(coord, did),
+        ]
         ents += [OtoZoneLastRun(coord, did, z["zoneId"]) for z in dev.zones if z.get("zoneId")]
     add(ents)
 
@@ -62,7 +74,9 @@ class OtoLastRun(OtoEntity, SensorEntity):
         self._attr_unique_id = f"{did}_last_run"
 
     def _last(self):
-        ev = [e for e in self.device.events if e.get("scheduleItemStatus") in ("DONE", "USER_STOPPED", "IRRIGATION_ERROR")]
+        ev = [
+            e for e in self.device.events if e.get("scheduleItemStatus") in ("DONE", "USER_STOPPED", "IRRIGATION_ERROR")
+        ]
         return ev[-1] if ev else None
 
     @property
@@ -108,7 +122,11 @@ class OtoZoneLastRun(OtoEntity, SensorEntity):
         self._attr_translation_placeholders = {"zone": (self.zone(zid) or {}).get("zoneName") or zid}
 
     def _last(self):
-        ev = [e for e in self.device.events if e.get("zoneId") == self._zid and e.get("scheduleItemStatus") != "FORECAST_CANCELLED"]
+        ev = [
+            e
+            for e in self.device.events
+            if e.get("zoneId") == self._zid and e.get("scheduleItemStatus") != "FORECAST_CANCELLED"
+        ]
         return ev[-1] if ev else None
 
     @property
@@ -127,7 +145,7 @@ class OtoZoneLastRun(OtoEntity, SensorEntity):
         hist = zone_history(self.device.events, self._zid)
         pins = [
             {"angle_deg": round(a / 100, 1), "throw_m": round(r / 100, 2)}
-            for a, r in zip(z.get("nozzleAngleCoords_cdeg") or [], z.get("throwDistanceCoords_cm") or [])
+            for a, r in zip(z.get("nozzleAngleCoords_cdeg") or [], z.get("throwDistanceCoords_cm") or [], strict=False)
         ]
         return {
             "last": _summary(self._last()),

@@ -4,6 +4,7 @@ Endpoints and the Firebase web key come from homebridge-oto (Apache-2.0,
 github.com/jonnadul/homebridge-oto), which reverse-engineered the OtO app.
 OtO has no public API, so any app update can break this.
 """
+
 from datetime import timedelta
 
 DOMAIN = "oto"
@@ -28,6 +29,7 @@ DEFAULT_LABEL_180 = ""
 
 STATUS_INTERVAL = timedelta(seconds=60)
 ZONE_REFRESH_EVERY = 15  # refresh zone list every N status polls
+EVENTS_WHILE_WATERING_EVERY = 5  # while watering, refetch run history every N polls
 EVENT_DAYS = 89  # history window fetched (API rejects ranges over 90 days)
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]  # wateringArray order, confirmed 2026-12-17
 

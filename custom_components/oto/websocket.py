@@ -1,10 +1,10 @@
 """Websocket commands for the satellite map card."""
+
 from __future__ import annotations
 
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
@@ -45,24 +45,29 @@ def ws_map(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg:
         return
     dev = entry.runtime_data.devices[did]
     now = dt_util.utcnow()
-    connection.send_result(msg["id"], {
-        "name": f"OtO {dev.name}",
-        "watering": dev.watering,
-        "zones": zone_features(dev.zones, dev.events, now, watering=dev.watering),
-        "wall": wall_line([p for z in dev.zones for p in pins_m(z)]),
-        "anchor": (entry.options.get(CONF_ANCHORS) or {}).get(did),
-        "legend": legend(),
-    })
+    connection.send_result(
+        msg["id"],
+        {
+            "name": f"OtO {dev.name}",
+            "watering": dev.watering,
+            "zones": zone_features(dev.zones, dev.events, now, watering=dev.watering),
+            "wall": wall_line([p for z in dev.zones for p in pins_m(z)]),
+            "anchor": (entry.options.get(CONF_ANCHORS) or {}).get(did),
+            "legend": legend(),
+        },
+    )
 
 
-@websocket_api.websocket_command({
-    vol.Required("type"): "oto/set_anchor",
-    vol.Required("entity_id"): str,
-    vol.Required("lat"): vol.All(vol.Coerce(float), vol.Range(min=-90, max=90)),
-    vol.Required("lon"): vol.All(vol.Coerce(float), vol.Range(min=-180, max=180)),
-    vol.Required("bearing"): vol.All(vol.Coerce(float), vol.Range(min=-720, max=720)),
-    vol.Optional("scale", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.8, max=1.2)),
-})
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "oto/set_anchor",
+        vol.Required("entity_id"): str,
+        vol.Required("lat"): vol.All(vol.Coerce(float), vol.Range(min=-90, max=90)),
+        vol.Required("lon"): vol.All(vol.Coerce(float), vol.Range(min=-180, max=180)),
+        vol.Required("bearing"): vol.All(vol.Coerce(float), vol.Range(min=-720, max=720)),
+        vol.Optional("scale", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.8, max=1.2)),
+    }
+)
 @websocket_api.require_admin
 @callback
 def ws_set_anchor(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

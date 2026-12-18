@@ -1,21 +1,24 @@
 """Live zone map as an image entity (SVG), redrawn when anything on it changes."""
+
 from __future__ import annotations
 
 import hashlib
 import re
 
 from homeassistant.components.image import ImageEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .const import CONF_LABEL_0, CONF_LABEL_180, CONF_ROTATION, DEFAULT_LABEL_0, DEFAULT_LABEL_180, DEFAULT_ROTATION
+from .coordinator import OtoConfigEntry
 from .entity import OtoEntity
 from .yardmap import render_svg
 
+PARALLEL_UPDATES = 0
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
+
+async def async_setup_entry(hass: HomeAssistant, entry: OtoConfigEntry, add: AddEntitiesCallback) -> None:
     coord = entry.runtime_data
     add(OtoZoneMap(hass, coord, did, entry) for did in coord.devices)
 
@@ -24,7 +27,7 @@ class OtoZoneMap(OtoEntity, ImageEntity):
     _attr_translation_key = "zone_map"
     _attr_content_type = "image/svg+xml"
 
-    def __init__(self, hass, coord, did, entry: ConfigEntry) -> None:
+    def __init__(self, hass, coord, did, entry: OtoConfigEntry) -> None:
         OtoEntity.__init__(self, coord, did)
         ImageEntity.__init__(self, hass)
         self._attr_unique_id = f"{did}_zone_map"

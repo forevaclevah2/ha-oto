@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the OtO integration or map card doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't paste your OtO email, password, device ID or home
+        location. The diagnostics file already leaves them out.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: Settings → About
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: input
+    id: oto_version
+    attributes:
+      label: Integration version
+      description: HACS, or `version` in custom_components/oto/manifest.json
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed with
+      options: [HACS, Manual]
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings → Devices & services → OtO → ⋮ → Download diagnostics. Attach the file or paste it.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Turn on debug logging (`logger:` → `logs:` → `custom_components.oto: debug`), reproduce,
+        then paste the lines from Settings → System → Logs.
+      render: text
+  - type: textarea
+    id: card
+    attributes:
+      label: Map card problems only
+      description: Browser and version, the card's YAML, and any errors in the browser console.

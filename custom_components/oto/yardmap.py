@@ -4,6 +4,7 @@ Pins are (nozzle angle, throw distance) pairs. Angle 0 is the nozzle's home
 direction and angles grow clockwise, the same frame the OtO app draws in.
 `rotation_deg` turns the whole drawing clockwise so it reads like the yard.
 """
+
 from __future__ import annotations
 
 import math
@@ -19,7 +20,7 @@ DONE = "DONE"
 def pins_m(zone: dict[str, Any]) -> list[tuple[float, float]]:
     """Pins as (x, y) meters in the nozzle frame: y toward 0 deg, x toward 90 deg."""
     out = []
-    for a, r in zip(zone.get("nozzleAngleCoords_cdeg") or [], zone.get("throwDistanceCoords_cm") or []):
+    for a, r in zip(zone.get("nozzleAngleCoords_cdeg") or [], zone.get("throwDistanceCoords_cm") or [], strict=False):
         t = math.radians(a / 100)
         out.append(((r / 100) * math.sin(t), (r / 100) * math.cos(t)))
     return out
@@ -54,14 +55,24 @@ def active_zone_id(events: list[dict], now: datetime) -> str | None:
     live = []
     for e in events:
         s, f = _parse(e.get("scheduledStart_timestamp")), _parse(e.get("scheduledEnd_timestamp"))
-        if s and f and s <= now and (now - f).total_seconds() < 1800 and "CANCEL" not in (e.get("scheduleItemStatus") or ""):
+        if (
+            s
+            and f
+            and s <= now
+            and (now - f).total_seconds() < 1800
+            and "CANCEL" not in (e.get("scheduleItemStatus") or "")
+        ):
             live.append((s, e))
     return max(live, key=lambda t: t[0])[1].get("zoneId") if live else None
 
 
 def zone_history(events: list[dict], zone_id: str) -> dict[str, Any]:
     done = [e for e in events if e.get("zoneId") == zone_id and e.get("scheduleItemStatus") == DONE]
-    ran = [e for e in events if e.get("zoneId") == zone_id and e.get("scheduleItemStatus") in (DONE, "USER_STOPPED", "IRRIGATION_ERROR")]
+    ran = [
+        e
+        for e in events
+        if e.get("zoneId") == zone_id and e.get("scheduleItemStatus") in (DONE, "USER_STOPPED", "IRRIGATION_ERROR")
+    ]
     gal = 0.0
     for e in done:
         L = ((e.get("irrigationQuantity") or {}).get("path") or {}).get("waterVolume_L")
@@ -127,7 +138,9 @@ def wall_line(points: list[tuple[float, float]]) -> dict[str, Any] | None:
     }
 
 
-def zone_features(zones: list[dict[str, Any]], events: list[dict[str, Any]], now: datetime, *, watering: bool) -> list[dict[str, Any]]:
+def zone_features(
+    zones: list[dict[str, Any]], events: list[dict[str, Any]], now: datetime, *, watering: bool
+) -> list[dict[str, Any]]:
     """Zones as plain data for the map card: pins in meters (nozzle frame) plus status."""
     active = active_zone_id(events, now) if watering else None
     out = []
@@ -141,23 +154,25 @@ def zone_features(zones: list[dict[str, Any]], events: list[dict[str, Any]], now
         kind = {0: "area", 1: "line", 2: "spot"}.get(z.get("pathType"), "spot")
         if kind == "area" and len(ps) < 3:
             kind = "line" if len(ps) == 2 else "spot"
-        out.append({
-            "id": zid,
-            "name": z.get("zoneName") or "",
-            "kind": kind,
-            "pins": [[round(x, 3), round(y, 3)] for x, y in ps],
-            "color": ACTIVE if zid == active else ("none" if disabled else _shade(hist["last_done"], now)),
-            "active": zid == active,
-            "disabled": disabled,
-            "error": hist["last_status"] == "IRRIGATION_ERROR" and not disabled,
-            "last_done": hist["last_done"].isoformat() if hist["last_done"] else None,
-            "area_m2": area_m2(z),
-        })
+        out.append(
+            {
+                "id": zid,
+                "name": z.get("zoneName") or "",
+                "kind": kind,
+                "pins": [[round(x, 3), round(y, 3)] for x, y in ps],
+                "color": ACTIVE if zid == active else ("none" if disabled else _shade(hist["last_done"], now)),
+                "active": zid == active,
+                "disabled": disabled,
+                "error": hist["last_status"] == "IRRIGATION_ERROR" and not disabled,
+                "last_done": hist["last_done"].isoformat() if hist["last_done"] else None,
+                "area_m2": area_m2(z),
+            }
+        )
     return out
 
 
 def legend() -> list[dict[str, str]]:
-    return [{"color": c, "label": l} for _, c, l in SHADES] + [{"color": OLD[0], "label": OLD[1]}]
+    return [{"color": c, "label": label} for _, c, label in SHADES] + [{"color": OLD[0], "label": OLD[1]}]
 
 
 def render_svg(
@@ -224,12 +239,16 @@ def render_svg(
     # wall: hatched strip on the side away from the zones
     hx, hy = tf(nx * 0.35, ny * 0.35)
     quad = [wall_a, wall_b, (wall_b[0] + hx, wall_b[1] + hy), (wall_a[0] + hx, wall_a[1] + hy)]
-    o.append(f'<polygon points="{" ".join(pt(P(*q)) for q in quad)}" fill="url(#h)" stroke="#7d868e" stroke-width="1.5"/>')
-    for (q, lab) in ((wall_a, label_0), (wall_b, label_180)):
+    o.append(
+        f'<polygon points="{" ".join(pt(P(*q)) for q in quad)}" fill="url(#h)" stroke="#7d868e" stroke-width="1.5"/>'
+    )
+    for q, lab in ((wall_a, label_0), (wall_b, label_180)):
         if lab:
             x, y = P(*q)
             dy = -6 if y < cy else 14
-            o.append(f'<text x="{x:.1f}" y="{y + dy:.1f}" font-size="11" fill="#5b636a" text-anchor="middle">{escape(lab)}</text>')
+            o.append(
+                f'<text x="{x:.1f}" y="{y + dy:.1f}" font-size="11" fill="#5b636a" text-anchor="middle">{escape(lab)}</text>'
+            )
 
     labels = []
     for z, ps in drawn:
@@ -239,24 +258,40 @@ def render_svg(
         hist = zone_history(events, zid)
         disabled = bool(z.get("disabled"))
         col = ACTIVE if zid == active else ("none" if disabled else _shade(hist["last_done"], now))
-        stroke = "#c62828" if hist["last_status"] == "IRRIGATION_ERROR" and not disabled else ("#8a949c" if disabled else "#2f4b63")
+        stroke = (
+            "#c62828"
+            if hist["last_status"] == "IRRIGATION_ERROR" and not disabled
+            else ("#8a949c" if disabled else "#2f4b63")
+        )
         dash = ' stroke-dasharray="5 4"' if disabled else ""
         sp = [P(*tf(*p)) for p in ps]
         kind = z.get("pathType")
-        pulse = ('<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/>' if zid == active else "")
+        pulse = (
+            '<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/>'
+            if zid == active
+            else ""
+        )
         if kind == 0 and len(sp) >= 3:
-            o.append(f'<polygon points="{" ".join(pt(p) for p in sp)}" fill="{col}" fill-opacity="{0.72 if col != "none" else 0}" '
-                     f'stroke="{stroke}" stroke-width="1.6"{dash}>{pulse}</polygon>')
+            o.append(
+                f'<polygon points="{" ".join(pt(p) for p in sp)}" fill="{col}" fill-opacity="{0.72 if col != "none" else 0}" '
+                f'stroke="{stroke}" stroke-width="1.6"{dash}>{pulse}</polygon>'
+            )
             lx, ly = sum(p[0] for p in sp) / len(sp), sum(p[1] for p in sp) / len(sp)
         elif kind == 1 or (kind == 0 and len(sp) == 2):
             line_col = col if col != "none" else "#b7bec4"
-            o.append(f'<polyline points="{" ".join(pt(p) for p in sp)}" fill="none" stroke="{stroke}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"{dash}/>')
-            o.append(f'<polyline points="{" ".join(pt(p) for p in sp)}" fill="none" stroke="{line_col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{pulse}</polyline>')
+            o.append(
+                f'<polyline points="{" ".join(pt(p) for p in sp)}" fill="none" stroke="{stroke}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"{dash}/>'
+            )
+            o.append(
+                f'<polyline points="{" ".join(pt(p) for p in sp)}" fill="none" stroke="{line_col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{pulse}</polyline>'
+            )
             mid = sp[len(sp) // 2]
             lx, ly = mid[0], mid[1] - 10
         else:
             for p in sp:
-                o.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="7" fill="{col if col != "none" else "#fff"}" stroke="{stroke}" stroke-width="1.6"{dash}>{pulse}</circle>')
+                o.append(
+                    f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="7" fill="{col if col != "none" else "#fff"}" stroke="{stroke}" stroke-width="1.6"{dash}>{pulse}</circle>'
+                )
             lx, ly = sp[0][0], sp[0][1] - 11
         labels.append((lx, ly, z.get("zoneName") or "", disabled))
 
@@ -269,16 +304,31 @@ def render_svg(
         placed.append((lx, ly))
         labels[i] = (lx, ly, name, disabled)
     for lx, ly, name, disabled in labels:
-        o.append(f'<text x="{lx:.1f}" y="{ly + 4:.1f}" font-size="12" font-weight="600" text-anchor="middle" '
-                 f'fill="{"#7b858d" if disabled else "#1d2b36"}" stroke="#fbfcf8" stroke-width="3.5" paint-order="stroke">{escape(name)}</text>')
+        o.append(
+            f'<text x="{lx:.1f}" y="{ly + 4:.1f}" font-size="12" font-weight="600" text-anchor="middle" '
+            f'fill="{"#7b858d" if disabled else "#1d2b36"}" stroke="#fbfcf8" stroke-width="3.5" paint-order="stroke">{escape(name)}</text>'
+        )
 
     # the OtO itself
-    o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6.5" fill="{ACTIVE if watering else "#333"}" stroke="#fff" stroke-width="2"/>')
-    o.append(f'<text x="{cx:.1f}" y="{cy - 10:.1f}" font-size="11" font-weight="700" text-anchor="middle" fill="#333" stroke="#fbfcf8" stroke-width="3" paint-order="stroke">OtO</text>')
+    o.append(
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6.5" fill="{ACTIVE if watering else "#333"}" stroke="#fff" stroke-width="2"/>'
+    )
+    o.append(
+        f'<text x="{cx:.1f}" y="{cy - 10:.1f}" font-size="11" font-weight="700" text-anchor="middle" fill="#333" stroke="#fbfcf8" stroke-width="3" paint-order="stroke">OtO</text>'
+    )
 
     # header
     when = (local_now or now).strftime("%b %-d, %-I:%M %p")
-    state = "watering" + (f" · {escape(next((z.get('zoneName') or '' for z in zones if z.get('zoneId') == active), ''))}" if active else "") if watering else "idle"
+    state = (
+        "watering"
+        + (
+            f" · {escape(next((z.get('zoneName') or '' for z in zones if z.get('zoneId') == active), ''))}"
+            if active
+            else ""
+        )
+        if watering
+        else "idle"
+    )
     o.append(f'<text x="12" y="22" font-size="14" font-weight="700" fill="#1d2b36">{escape(title)}</text>')
     o.append(f'<text x="{W - 12:.0f}" y="22" font-size="11" text-anchor="end" fill="#5b636a">{state} · {when}</text>')
 
@@ -288,20 +338,34 @@ def render_svg(
     o.append(f'<text x="{x}" y="{ly:.0f}" font-size="11" fill="#5b636a">Last watered:</text>')
     x += 82
     for _, col, lab in SHADES + [(0, *OLD)]:
-        o.append(f'<rect x="{x}" y="{ly - 10:.0f}" width="14" height="12" fill="{col}" stroke="#2f4b63" stroke-width="0.8"/>')
+        o.append(
+            f'<rect x="{x}" y="{ly - 10:.0f}" width="14" height="12" fill="{col}" stroke="#2f4b63" stroke-width="0.8"/>'
+        )
         o.append(f'<text x="{x + 18}" y="{ly:.0f}" font-size="11" fill="#333">{lab}</text>')
         x += 26 + 7 * len(lab)
     ly += 22
     x = 12
-    for sw, lab in ((f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="{ACTIVE}"/>', "watering now"),
-                    (f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="none" stroke="#8a949c" stroke-dasharray="3 2"/>', "disabled"),
-                    (f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="#e3e9ef" stroke="#c62828" stroke-width="1.6"/>', "last run errored")):
+    for sw, lab in (
+        (f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="{ACTIVE}"/>', "watering now"),
+        (
+            f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="none" stroke="#8a949c" stroke-dasharray="3 2"/>',
+            "disabled",
+        ),
+        (
+            f'<rect x="{{x}}" y="{ly - 10:.0f}" width="14" height="12" fill="#e3e9ef" stroke="#c62828" stroke-width="1.6"/>',
+            "last run errored",
+        ),
+    ):
         o.append(sw.replace("{x}", str(x)))
         o.append(f'<text x="{x + 18}" y="{ly:.0f}" font-size="11" fill="#333">{lab}</text>')
         x += 30 + 6.5 * len(lab)
     # 2 m scale bar
     bx = W - 12 - 2 * S
-    o.append(f'<line x1="{bx:.0f}" y1="{ly - 4:.0f}" x2="{W - 12:.0f}" y2="{ly - 4:.0f}" stroke="#333" stroke-width="2"/>')
-    o.append(f'<text x="{bx + S:.0f}" y="{ly + 9:.0f}" font-size="10" text-anchor="middle" fill="#333">2 m · rings every 2 m</text>')
+    o.append(
+        f'<line x1="{bx:.0f}" y1="{ly - 4:.0f}" x2="{W - 12:.0f}" y2="{ly - 4:.0f}" stroke="#333" stroke-width="2"/>'
+    )
+    o.append(
+        f'<text x="{bx + S:.0f}" y="{ly + 9:.0f}" font-size="10" text-anchor="middle" fill="#333">2 m · rings every 2 m</text>'
+    )
     o.append("</svg>")
     return "".join(o)

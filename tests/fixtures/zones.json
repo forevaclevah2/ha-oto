@@ -1,0 +1,114 @@
+[
+  {
+    "zoneId": "zone-lawn",
+    "zoneName": "Front lawn",
+    "pathType": 0,
+    "disabled": false,
+    "wateringArray": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "wateringQuantity": 6.35,
+    "wateringTime": 5,
+    "rainIntelligence": true,
+    "nozzleAngleCoords_cdeg": [
+      21687,
+      25157,
+      29657,
+      33343
+    ],
+    "throwDistanceCoords_cm": [
+      250,
+      632,
+      671,
+      335
+    ]
+  },
+  {
+    "zoneId": "zone-roses",
+    "zoneName": "Rose bed",
+    "pathType": 1,
+    "disabled": false,
+    "wateringArray": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "wateringQuantity": 6.35,
+    "wateringTime": 5,
+    "rainIntelligence": true,
+    "nozzleAngleCoords_cdeg": [
+      35571,
+      33343,
+      31729
+    ],
+    "throwDistanceCoords_cm": [
+      401,
+      671,
+      885
+    ]
+  },
+  {
+    "zoneId": "zone-lemon",
+    "zoneName": "Lemon tree",
+    "pathType": 2,
+    "disabled": false,
+    "wateringArray": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "wateringQuantity": 6.35,
+    "wateringTime": 5,
+    "rainIntelligence": true,
+    "nozzleAngleCoords_cdeg": [
+      22500
+    ],
+    "throwDistanceCoords_cm": [
+      707
+    ]
+  },
+  {
+    "zoneId": "zone-side",
+    "zoneName": "Side bed",
+    "pathType": 0,
+    "disabled": true,
+    "wateringArray": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "wateringQuantity": 6.35,
+    "wateringTime": 5,
+    "rainIntelligence": true,
+    "nozzleAngleCoords_cdeg": [
+      18571,
+      20657,
+      19843,
+      18381
+    ],
+    "throwDistanceCoords_cm": [
+      402,
+      447,
+      632,
+      601
+    ]
+  }
+]

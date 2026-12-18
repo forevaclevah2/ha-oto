@@ -1,4 +1,5 @@
 """Serve the satellite map card and load it on every dashboard."""
+
 from __future__ import annotations
 
 from pathlib import Path

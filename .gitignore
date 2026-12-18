@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 custom_components/oto/frontend_files/test
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage

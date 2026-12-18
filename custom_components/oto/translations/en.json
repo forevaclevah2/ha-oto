@@ -7,22 +7,29 @@
         "data": {
           "email": "Email",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "The email you sign in to the OtO app with.",
+          "password": "Your OtO app password. Home Assistant stores it in its config entry, like other cloud integrations."
         }
       },
       "reauth_confirm": {
         "title": "Re-enter your OtO password",
         "data": {
           "password": "Password"
-        }
+        },
+        "description": "OtO stopped accepting the saved password. Enter the current password for this OtO account."
       }
     },
     "error": {
       "invalid_auth": "OtO rejected that email or password.",
-      "cannot_connect": "Couldn't reach OtO's cloud."
+      "cannot_connect": "Couldn't reach OtO's cloud.",
+      "unknown": "Unexpected error. Check the Home Assistant log."
     },
     "abort": {
       "already_configured": "This OtO account is already set up.",
-      "reauth_successful": "Password updated."
+      "reauth_successful": "Password updated.",
+      "wrong_account": "That login belongs to a different OtO account than the one set up here."
     }
   },
   "options": {
@@ -30,10 +37,16 @@
       "init": {
         "title": "OtO options",
         "data": {
-          "water_now_depth_mm": "Depth per Water Now press (mm; 12.7 = 0.5 in)",
-          "map_rotation_deg": "Map rotation (degrees clockwise; 0 = nozzle home direction at the top)",
-          "map_label_home": "Map label at the nozzle home direction",
-          "map_label_opposite": "Map label at the opposite end"
+          "water_now_depth_mm": "Water now depth (mm)",
+          "map_rotation_deg": "Map rotation (degrees)",
+          "map_label_home": "Label at the nozzle home end",
+          "map_label_opposite": "Label at the opposite end"
+        },
+        "data_description": {
+          "water_now_depth_mm": "How much water each Water now press applies, as a depth. 12.7 mm is 0.5 in. OtO works out the run time from the zone's area.",
+          "map_rotation_deg": "Turns the zone map image clockwise. 0 puts the nozzle's home direction at the top.",
+          "map_label_home": "Optional name for the end of the wall the nozzle points to at home, e.g. \"toward house\".",
+          "map_label_opposite": "Optional name for the other end of the wall."
         }
       }
     }
@@ -79,6 +92,23 @@
       "zone_map": {
         "name": "Zone map"
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "OtO rejected the saved login. Re-enter the password to continue."
+    },
+    "cloud_unreachable": {
+      "message": "Can't reach the OtO cloud: {error}"
+    },
+    "cloud_error": {
+      "message": "The OtO cloud returned an error: {error}"
+    },
+    "water_now_failed": {
+      "message": "OtO didn't accept Water now: {error}"
+    },
+    "resync_failed": {
+      "message": "OtO didn't accept the schedule push: {error}"
     }
   }
 }

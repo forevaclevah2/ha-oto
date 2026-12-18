@@ -1,0 +1,9 @@
+{
+  "pathIndex": 0,
+  "scheduleId": "sched-test-1",
+  "version": "1.2.3-test",
+  "batterySoC_pct": 87,
+  "wifiStrength": -60,
+  "lastUpdate": "2026-07-14T05:59:00.000000+00:00",
+  "endpoint": "prod"
+}

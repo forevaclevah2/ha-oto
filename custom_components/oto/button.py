@@ -1,22 +1,27 @@
+"""Water now and best-effort stop buttons. Both act on the real sprinkler."""
+
 from __future__ import annotations
 
 import logging
 
+import aiohttp
 from homeassistant.components.button import ButtonEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import OtoApiError
-from .const import CONF_DEPTH_MM, DEFAULT_DEPTH_MM
+from .const import CONF_DEPTH_MM, DEFAULT_DEPTH_MM, DOMAIN
+from .coordinator import OtoConfigEntry
 from .entity import OtoEntity
+
+PARALLEL_UPDATES = 1
 
 _LOGGER = logging.getLogger(__name__)
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
+async def async_setup_entry(hass: HomeAssistant, entry: OtoConfigEntry, add: AddEntitiesCallback) -> None:
     coord = entry.runtime_data
     depth = entry.options.get(CONF_DEPTH_MM, DEFAULT_DEPTH_MM)
     ents: list[ButtonEntity] = []
@@ -41,8 +46,12 @@ class OtoWaterNow(OtoEntity, ButtonEntity):
     async def async_press(self) -> None:
         try:
             res = await self.coordinator.client.async_water_now(self._device_id, self._zid, self._depth)
-        except OtoApiError as err:
-            raise HomeAssistantError(f"OtO Water Now failed: {err}") from err
+        except (OtoApiError, aiohttp.ClientError, TimeoutError) as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="water_now_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
         item = (res or {}).get("schedule_item") or {}
         self.last_result = {
             "runtime_min": item.get("runtime_min"),
@@ -52,6 +61,10 @@ class OtoWaterNow(OtoEntity, ButtonEntity):
         _LOGGER.info("OtO Water Now %s: %s", self._zid, self.last_result)
         self.async_write_ha_state()
         await self.coordinator.async_request_refresh()
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.zone(self._zid) is not None
 
     @property
     def extra_state_attributes(self):
@@ -71,6 +84,8 @@ class OtoResync(OtoEntity, ButtonEntity):
     async def async_press(self) -> None:
         try:
             await self.coordinator.client.async_resync(self._device_id)
-        except OtoApiError as err:
-            raise HomeAssistantError(f"OtO schedule push failed: {err}") from err
+        except (OtoApiError, aiohttp.ClientError, TimeoutError) as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="resync_failed", translation_placeholders={"error": str(err)}
+            ) from err
         await self.coordinator.async_request_refresh()

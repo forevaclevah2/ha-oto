@@ -1,4 +1,5 @@
 """Async client for OtO's (undocumented) cloud backend."""
+
 from __future__ import annotations
 
 import logging
@@ -11,6 +12,22 @@ from .const import EMS, FIREBASE_API_KEY, IDENTITY_TOOLKIT, SCHEDULER, SECURE_TO
 
 _LOGGER = logging.getLogger(__name__)
 TIMEOUT = aiohttp.ClientTimeout(total=20)
+
+
+AUTH_ERRORS = {
+    "EMAIL_NOT_FOUND",
+    "INVALID_PASSWORD",
+    "INVALID_LOGIN_CREDENTIALS",
+    "INVALID_EMAIL",
+    "USER_DISABLED",
+}
+
+
+async def _json(r: aiohttp.ClientResponse, what: str) -> Any:
+    try:
+        return await r.json(content_type=None)
+    except ValueError as err:
+        raise OtoApiError(f"{what}: response was not JSON (HTTP {r.status})") from err
 
 
 class OtoAuthError(Exception):
@@ -36,16 +53,20 @@ class OtoClient:
         url = f"{IDENTITY_TOOLKIT}/accounts:signInWithPassword?key={FIREBASE_API_KEY}"
         body = {"email": self._email, "password": self._password, "returnSecureToken": True}
         async with self._session.post(url, json=body, timeout=TIMEOUT) as r:
-            data = await r.json(content_type=None)
+            data = await _json(r, "sign-in")
             if r.status != 200:
-                msg = (data or {}).get("error", {}).get("message", r.status)
-                if r.status == 400:
-                    raise OtoAuthError(str(msg))
-                raise OtoApiError(f"sign-in HTTP {r.status}: {msg}")
-        self._id_token = data["idToken"]
-        self._refresh_token = data["refreshToken"]
-        self.uid = data["localId"]
-        self._expiry = time.monotonic() + int(data.get("expiresIn", 3600))
+                msg = str(((data or {}).get("error") or {}).get("message") or r.status)
+                # Firebase answers 400 for bad logins and for rate limits; only the first needs a new password
+                if r.status == 400 and msg.split(" ")[0] in AUTH_ERRORS:
+                    raise OtoAuthError(msg)
+                raise OtoApiError(f"sign-in: HTTP {r.status} {msg}")
+        try:
+            self._id_token = data["idToken"]
+            self._refresh_token = data["refreshToken"]
+            self.uid = data["localId"]
+            self._expiry = time.monotonic() + int(data.get("expiresIn", 3600))
+        except (KeyError, TypeError, ValueError) as err:
+            raise OtoApiError("sign-in: unexpected response") from err
 
     async def _async_refresh(self) -> None:
         if not self._refresh_token:
@@ -62,7 +83,7 @@ class OtoClient:
             self._refresh_token = data["refresh_token"]
             self.uid = data["user_id"]
             self._expiry = time.monotonic() + int(data.get("expires_in", 3600))
-        except (OtoApiError, aiohttp.ClientError, KeyError):
+        except (OtoApiError, aiohttp.ClientError, KeyError, ValueError):
             await self.async_login()
 
     async def _async_headers(self) -> dict[str, str]:
@@ -70,8 +91,9 @@ class OtoClient:
             await self._async_refresh()
         return {"Authorization": f"Bearer {self._id_token}"}
 
-    async def _async_get(self, url: str) -> Any:
+    async def _async_get(self, url: str, what: str) -> Any:
         # EMS returns 400 if a GET carries Content-Type, so send none.
+        # Errors name the call, not the URL: URLs carry the account and device IDs.
         for attempt in (1, 2):
             headers = await self._async_headers()
             async with self._session.get(url, headers=headers, timeout=TIMEOUT) as r:
@@ -79,27 +101,27 @@ class OtoClient:
                     self._id_token = None
                     continue
                 if r.status != 200:
-                    raise OtoApiError(f"GET {url.split('.app')[-1]} HTTP {r.status}: {(await r.text())[:200]}")
-                return await r.json(content_type=None)
-        raise OtoApiError("unauthorized")
+                    raise OtoApiError(f"{what}: HTTP {r.status}")
+                return await _json(r, what)
+        raise OtoApiError(f"{what}: unauthorized")
 
     # ── data ──────────────────────────────────────────────────────────────
     async def async_devices(self) -> list[dict[str, Any]]:
         await self._async_headers()
-        data = await self._async_get(f"{EMS}/account/{self.uid}/devices")
+        data = await self._async_get(f"{EMS}/account/{self.uid}/devices", "devices")
         return data if isinstance(data, list) else []
 
     async def async_zones(self, device_id: str) -> list[dict[str, Any]]:
-        data = await self._async_get(f"{EMS}/account/{self.uid}/device/{device_id}/zones")
+        data = await self._async_get(f"{EMS}/account/{self.uid}/device/{device_id}/zones", "zones")
         return data if isinstance(data, list) else []
 
     async def async_status(self, device_id: str) -> dict[str, Any]:
-        data = await self._async_get(f"{EMS}/device/{device_id}/status")
+        data = await self._async_get(f"{EMS}/device/{device_id}/status", "status")
         return data if isinstance(data, dict) else {}
 
     async def async_events(self, start: str, end: str) -> list[dict[str, Any]]:
         """Run history (all devices). Range must be <= 90 days; ISO dates."""
-        data = await self._async_get(f"{EMS}/account/{self.uid}/events?start={start}&end={end}")
+        data = await self._async_get(f"{EMS}/account/{self.uid}/events?start={start}&end={end}", "events")
         ev = (data or {}).get("events") if isinstance(data, dict) else None
         return ev if isinstance(ev, list) else []
 
@@ -109,8 +131,8 @@ class OtoClient:
         body = {"uid": self.uid, "deviceId": device_id, "zoneId": zone_id, "wateringQuantity": depth_mm}
         async with self._session.post(f"{SCHEDULER}/manual-start", json=body, timeout=TIMEOUT) as r:
             if r.status != 200:
-                raise OtoApiError(f"manual-start HTTP {r.status}: {(await r.text())[:200]}")
-            return await r.json(content_type=None)
+                raise OtoApiError(f"manual-start: HTTP {r.status}")
+            return await _json(r, "manual-start")
 
     async def async_resync(self, device_id: str) -> None:
         """Best-effort stop: regenerate and push the schedule (no real stop endpoint)."""
@@ -118,4 +140,4 @@ class OtoClient:
         body = {"uid": self.uid, "deviceId": device_id, "shouldRegenerate": True}
         async with self._session.post(f"{SCHEDULER}/schedule", json=body, headers=headers, timeout=TIMEOUT) as r:
             if r.status != 200:
-                raise OtoApiError(f"schedule push HTTP {r.status}: {(await r.text())[:200]}")
+                raise OtoApiError(f"schedule push: HTTP {r.status}")

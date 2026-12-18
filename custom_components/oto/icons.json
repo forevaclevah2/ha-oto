@@ -1,0 +1,51 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "watering": {
+        "default": "mdi:sprinkler",
+        "state": {
+          "on": "mdi:sprinkler-variant"
+        }
+      }
+    },
+    "sensor": {
+      "last_run": {
+        "default": "mdi:history"
+      },
+      "zone_last_run": {
+        "default": "mdi:sprinkler"
+      },
+      "water_7d": {
+        "default": "mdi:water"
+      },
+      "watering_zone": {
+        "default": "mdi:map-marker-radius",
+        "state": {
+          "idle": "mdi:map-marker-outline"
+        }
+      },
+      "status": {
+        "default": "mdi:cloud-outline"
+      },
+      "last_watering_start": {
+        "default": "mdi:timer-play-outline"
+      },
+      "last_watering_end": {
+        "default": "mdi:timer-stop-outline"
+      }
+    },
+    "button": {
+      "water_now": {
+        "default": "mdi:sprinkler-variant"
+      },
+      "resync": {
+        "default": "mdi:calendar-sync"
+      }
+    },
+    "image": {
+      "zone_map": {
+        "default": "mdi:map"
+      }
+    }
+  }
+}

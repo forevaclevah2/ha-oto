@@ -1,0 +1,111 @@
+{
+  "events": [
+    {
+      "deviceId": "oto0000001",
+      "zoneId": "zone-lawn",
+      "zoneName": "Front lawn",
+      "scheduleItemStatus": "DONE",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-10T13:00:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-10T13:00:00+00:00",
+      "executed_timestamp": "2026-07-10T13:00:00+00:00",
+      "actual_runtime_min": 30.0,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 113.6
+        }
+      },
+      "end_timestamp": "2026-07-10T13:00:00+00:00"
+    },
+    {
+      "deviceId": "oto0000001",
+      "zoneId": "zone-roses",
+      "zoneName": "Rose bed",
+      "scheduleItemStatus": "DONE",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-10T13:35:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-10T13:35:00+00:00",
+      "executed_timestamp": "2026-07-10T13:35:00+00:00",
+      "actual_runtime_min": 4.0,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 7.6
+        }
+      },
+      "end_timestamp": "2026-07-10T13:35:00+00:00"
+    },
+    {
+      "deviceId": "oto0000001",
+      "zoneId": "zone-lemon",
+      "zoneName": "Lemon tree",
+      "scheduleItemStatus": "IRRIGATION_ERROR",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-10T13:40:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-10T13:40:00+00:00",
+      "executed_timestamp": "2026-07-10T13:40:00+00:00",
+      "actual_runtime_min": 0.2,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 3.8
+        }
+      },
+      "end_timestamp": "2026-07-10T13:40:00+00:00"
+    },
+    {
+      "deviceId": "oto0000001",
+      "zoneId": "zone-roses",
+      "zoneName": "Rose bed",
+      "scheduleItemStatus": "FORECAST_CANCELLED",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-12T13:35:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-12T13:35:00+00:00",
+      "executed_timestamp": "2026-07-12T13:35:00+00:00",
+      "actual_runtime_min": 0,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 7.6
+        }
+      },
+      "end_timestamp": "2026-07-12T13:35:00+00:00"
+    },
+    {
+      "deviceId": "oto0000001",
+      "zoneId": "zone-lawn",
+      "zoneName": "Front lawn",
+      "scheduleItemStatus": "IN_PROGRESS",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-14T13:10:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-14T13:10:00+00:00",
+      "executed_timestamp": "2026-07-14T13:10:00+00:00",
+      "actual_runtime_min": 0,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 113.6
+        }
+      }
+    },
+    {
+      "deviceId": "oto0000099",
+      "zoneId": "zone-other",
+      "zoneName": "Other device",
+      "scheduleItemStatus": "DONE",
+      "scheduleItemType": "SCHEDULED",
+      "scheduleId": "sched-test-0",
+      "scheduledStart_timestamp": "2026-07-11T13:00:00+00:00",
+      "scheduledEnd_timestamp": "2026-07-11T13:00:00+00:00",
+      "executed_timestamp": "2026-07-11T13:00:00+00:00",
+      "actual_runtime_min": 3,
+      "irrigationQuantity": {
+        "path": {
+          "waterVolume_L": 10
+        }
+      },
+      "end_timestamp": "2026-07-11T13:00:00+00:00"
+    }
+  ]
+}
