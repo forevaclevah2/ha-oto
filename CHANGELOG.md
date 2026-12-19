@@ -3,6 +3,18 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org); the version
 in `manifest.json` matches the release tag.
 
+## 0.4.2 - unreleased
+
+### Fixed
+- Map card: zone names no longer pile on top of each other. A name that would overlap another
+  is hidden, keeping the zone that is watering and the bigger zones; zoom in to see the rest.
+- Map card: faint light lines between satellite tiles at in-between zoom levels (backport of
+  Leaflet's fix: tiles are placed with a 2D transform).
+
+### Changed
+- Simpler icon: three corner handles instead of six, with a heavier outline and nozzle, so it
+  reads at 32 px.
+
 ## 0.4.1 - 2026-12-19
 
 - README: one-click "Open in Home Assistant" link to add the repository in the Marketplace or

@@ -238,15 +238,31 @@ class OtoMapCard extends HTMLElement {
     root.querySelector("#lcss").textContent = css;
     const map = L.map(this._el.map, { zoomControl: true, maxZoom: 22, zoomSnap: 0.25, attributionControl: true });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    this._tiles = L.tileLayer(TILES, { maxZoom: 22, maxNativeZoom: this._config.max_native_zoom || 19, attribution: ATTRIBUTION }).addTo(map);
+    // Light seams between tiles at fractional zoom: Leaflet 1.9 places each tile with
+    // translate3d, so each is its own compositor layer with antialiased edges, and the
+    // overlapping edges add up under its plus-lighter blending. Place tiles with a 2D
+    // translate so they paint into one layer (backport of Leaflet PR #10471).
+    const Tiles = L.TileLayer.extend({
+      _addTile(coords, container) {
+        L.TileLayer.prototype._addTile.call(this, coords, container);
+        const t = this._tiles[this._tileCoordsToKey(coords)];
+        const p = t && L.DomUtil.getPosition(t.el);
+        if (p) t.el.style.transform = `translate(${p.x}px,${p.y}px)`;
+      },
+    });
+    this._tiles = new Tiles(TILES, { maxZoom: 22, maxNativeZoom: this._config.max_native_zoom || 19, attribution: ATTRIBUTION }).addTo(map);
     this._map = map;
     this._layer = L.layerGroup().addTo(map);
     const c = this._hass.config;
     map.setView([c.latitude, c.longitude], 19);
     new ResizeObserver(() => map.invalidateSize()).observe(this._el.map);
-    // names only once zoomed in far enough to read them without piling up
-    const labels = () => this._el.map.classList.toggle("far", map.getZoom() < 20.5);
+    // no names when zoomed far out; otherwise hide the ones that would overlap
+    const labels = () => {
+      this._el.map.classList.toggle("far", map.getZoom() < 19);
+      this._declutter();
+    };
     map.on("zoomend", labels);
+    this._relabel = labels;
     labels();
   }
 
@@ -275,6 +291,7 @@ class OtoMapCard extends HTMLElement {
     }
 
     this._layer.clearLayers();
+    this._labels = [];
     if (!d) return;
     const ll = (p) => toLatLng(a, p);
     const fade = this._aligning ? 0.25 : 0.55;
@@ -304,8 +321,10 @@ class OtoMapCard extends HTMLElement {
       const info = `<b>${esc(z.name)}</b><br>${z.disabled ? "disabled" : esc(ago(z.last_done))}${z.area_m2 ? `<br>${z.area_m2} m²` : ""}${z.error ? "<br>last run errored" : ""}`;
       shape.bindPopup(info).addTo(this._layer);
       if (this._config.labels && z.name) {
-        L.tooltip({ permanent: true, direction: above ? "top" : "center", offset: above ? [0, -8] : [0, 0], className: "oto-label" + (z.disabled ? " off" : ""), interactive: false })
+        const tip = L.tooltip({ permanent: true, direction: above ? "top" : "center", offset: above ? [0, -8] : [0, 0], className: "oto-label" + (z.disabled ? " off" : ""), interactive: false })
           .setLatLng(at).setContent(esc(z.name)).addTo(this._layer);
+        // running zone first, then enabled before disabled, then bigger zones
+        this._labels.push({ tip, rank: [z.active ? 0 : 1, z.disabled ? 1 : 0, -(z.area_m2 || 0)] });
       }
     }
 
@@ -320,10 +339,27 @@ class OtoMapCard extends HTMLElement {
       L.marker(center, { interactive: false, icon: L.divIcon({ className: "", html: `<div class="oto-dot${d.watering ? " on" : ""}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(this._layer);
     }
 
+    this._relabel?.();
+
     if (fit) {
       const pts = d.zones.flatMap((z) => z.pins.map(ll)).concat([center]);
       if (pts.length > 1) this._map.fitBounds(this.L.latLngBounds(pts), { padding: [24, 24], maxZoom: 21 });
       this._fitted = true;
+    }
+  }
+
+  _declutter() {
+    const items = (this._labels || []).map((l) => ({ ...l, el: l.tip.getElement() })).filter((l) => l.el);
+    for (const l of items) l.el.style.visibility = "";
+    if (this._el.map.classList.contains("far")) return;
+    const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+    items.sort((a, b) => cmp(a.rank, b.rank));
+    const pad = 2, shown = [];
+    for (const l of items) {
+      const r = l.el.getBoundingClientRect();
+      const hit = shown.some((s) => r.left < s.right + pad && r.right > s.left - pad && r.top < s.bottom + pad && r.bottom > s.top - pad);
+      if (hit) l.el.style.visibility = "hidden";
+      else shown.push(r);
     }
   }
 

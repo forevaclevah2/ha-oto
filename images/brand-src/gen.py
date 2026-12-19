@@ -108,7 +108,8 @@ def b1_mark(pal):
 
 # ---------------------------------------------------------------- B2
 # "Drawn zone": a zone outline as it looks mid-edit in the map card: thick
-# boundary, square vertex handles, nozzle with one throw line to a corner.
+# boundary, square handles on every other vertex (six read as noise at 32 px),
+# nozzle with one throw line to a handled corner.
 B2_PTS = [(34, 62), (160, 24), (230, 104), (200, 228), (118, 168), (30, 206)]
 B2_NOZ = (96, 120)
 
@@ -124,13 +125,13 @@ def b2_mark(pal):
     nx, ny = B2_NOZ
     tx, ty = B2_PTS[2]
     parts = [
-        f'<path d="{poly_d(B2_PTS)}" fill="{fill}" stroke="{line}" stroke-width="16" stroke-linejoin="round"/>',
-        f'<line x1="{nx}" y1="{ny}" x2="{tx}" y2="{ty}" stroke="{noz}" stroke-width="12" stroke-linecap="round"/>',
-        f'<circle cx="{nx}" cy="{ny}" r="24" fill="{noz}"/>',
-        f'<circle cx="{nx}" cy="{ny}" r="9" fill="{pal["noz_core"]}"/>',
+        f'<path d="{poly_d(B2_PTS)}" fill="{fill}" stroke="{line}" stroke-width="18" stroke-linejoin="round"/>',
+        f'<line x1="{nx}" y1="{ny}" x2="{tx}" y2="{ty}" stroke="{noz}" stroke-width="14" stroke-linecap="round"/>',
+        f'<circle cx="{nx}" cy="{ny}" r="28" fill="{noz}"/>',
+        f'<circle cx="{nx}" cy="{ny}" r="10" fill="{pal["noz_core"]}"/>',
     ]
-    h = 30
-    for x, y in B2_PTS:
+    h = 36
+    for x, y in B2_PTS[::2]:
         parts.append(
             f'<rect x="{x - h / 2}" y="{y - h / 2}" width="{h}" height="{h}" rx="4" '
             f'fill="{handle_fill}" stroke="{handle_ring}" stroke-width="8"/>'
