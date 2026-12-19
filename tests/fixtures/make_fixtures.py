@@ -43,7 +43,15 @@ zones = [
     zone("zone-side", "Side bed", 0, [(-0.4, -4), (-2, -4), (-2, -6), (-0.4, -6)], disabled=True),
 ]
 
-devices = [{"unitName": DEVICE, "userName": "Test Yard", "deviceSecret": "fake-device-secret-0001", "timezone": "UTC"}]
+devices = [
+    {
+        "unitName": DEVICE,
+        "userName": "Test Yard",
+        "deviceSecret": "fake-device-secret-0001",
+        "timezone": "UTC",
+        "notificationData": [{"url": "https://example.com/private-note"}],
+    }
+]
 
 status_idle = {
     "pathIndex": None,

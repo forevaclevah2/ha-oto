@@ -136,7 +136,17 @@ async def test_unload(hass, loaded):
 async def test_diagnostics_redacted(hass, loaded):
     diag = await async_get_config_entry_diagnostics(hass, loaded)
     text = json.dumps(diag, default=str)
-    for secret in (EMAIL, PASSWORD, UID, DEVICE_ID, "fake-device-secret-0001", "40.123", "-74.765", "OtO Test Yard"):
+    for secret in (
+        EMAIL,
+        PASSWORD,
+        UID,
+        DEVICE_ID,
+        "fake-device-secret-0001",
+        "40.123",
+        "-74.765",
+        "OtO Test Yard",
+        "private-note",
+    ):
         assert secret not in text, secret
     anchor = diag["entry"]["options"]["map_anchors"]["**device_1**"]
     assert anchor["bearing"] == 90.0

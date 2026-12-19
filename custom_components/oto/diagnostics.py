@@ -39,6 +39,10 @@ TO_REDACT = {
     "address",
     "timezone",
     "email",
+    # the app's push-notification history: not needed to debug, may be personal
+    "notification",
+    "notificationData",
+    "manualUpdateUrl",
 }
 RECENT_EVENTS = 20
 
