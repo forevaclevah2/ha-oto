@@ -3,12 +3,12 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org); the version
 in `manifest.json` matches the release tag.
 
-## 0.4.0 - unreleased
+## 0.4.0 - 2026-12-19
 
 ### Added
 - Diagnostics download, with email, password, account and device IDs, entry title and map
   coordinates redacted.
-- Brand icon and logo, shipped in the integration's `brand/` folder.
+- Brand icon and logo ("Drawn zone"), shipped in the integration's `brand/` folder.
 - Help text in the setup and options forms; icons for every entity.
 - Zones and devices added or removed in the OtO app are picked up without a restart, and
   entities for deleted zones are removed. Devices no longer on the account can be deleted.
