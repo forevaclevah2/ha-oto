@@ -111,10 +111,9 @@ def logo_svg(c: dict[str, str]) -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 256" width="1000" height="256">'
         + mark(c)
-        + f'<text x="282" y="160" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif" '
-        f'font-weight="700" font-size="128" letter-spacing="-2" fill="{c["text"]}">OtO</text>'
-        + f'<text x="290" y="226" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif" '
-        f'font-weight="600" font-size="60" letter-spacing="1" fill="{c["sub"]}">Sprinkler</text>' + "</svg>"
+        + f'<text x="282" y="178" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif" '
+        f'font-weight="700" font-size="132" letter-spacing="-1">'
+        f'<tspan fill="{c["sub"]}">ha-</tspan><tspan fill="{c["text"]}">oto</tspan></text>' + "</svg>"
     )
 
 
