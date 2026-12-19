@@ -1,7 +1,11 @@
 # OtO Smart Sprinkler for Home Assistant (unofficial)
 
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=forevaclevah2&repository=ha-oto&category=integration)
+
 [![Validate](https://github.com/forevaclevah2/ha-oto/actions/workflows/validate.yml/badge.svg)](https://github.com/forevaclevah2/ha-oto/actions/workflows/validate.yml)
 [![HACS custom repository](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-end -->
 
 Brings an **OtO robotic sprinkler** into Home Assistant: whether it is watering, which zone,
 its run history and water estimates, a "Water now" button per zone, and a dashboard card
@@ -25,9 +29,14 @@ can start a zone the same way the app's **Water now** does.
 
 Requires Home Assistant 2024.12 or newer and an OtO that already works in the OtO app.
 
-### HACS (custom repository)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace or HACS (custom repository)
 
-1. In HACS, open the menu (⋮) and choose **Custom repositories**.
+Click the **Open in Home Assistant** badge above, or [this link](https://my.home-assistant.io/redirect/hacs_repository/?owner=forevaclevah2&repository=ha-oto&category=integration), and confirm adding the
+repository. Or by hand:
+
+1. Open **Settings → Marketplace** (HACS on Home Assistant before 2026.11), open the menu (⋮)
+   and choose **Custom repositories**.
 2. Add `https://github.com/forevaclevah2/ha-oto` with type **Integration**.
 3. Find **OtO Smart Sprinkler (unofficial)**, download it, and restart Home Assistant.
 
@@ -37,6 +46,7 @@ Requires Home Assistant 2024.12 or newer and an OtO that already works in the Ot
 2. Copy the `custom_components/oto` folder into your Home Assistant `config/custom_components/`
    folder, so you have `config/custom_components/oto/manifest.json`.
 3. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Set up
 

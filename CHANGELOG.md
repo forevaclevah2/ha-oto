@@ -3,6 +3,12 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org); the version
 in `manifest.json` matches the release tag.
 
+## 0.4.1 - 2026-12-19
+
+- README: one-click "Open in Home Assistant" link to add the repository in the Marketplace or
+  HACS; badges and install steps are hidden on the Marketplace's own page.
+- No code changes from 0.4.0.
+
 ## 0.4.0 - 2026-12-19
 
 ### Added
