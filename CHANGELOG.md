@@ -3,7 +3,7 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org); the version
 in `manifest.json` matches the release tag.
 
-## 0.4.2 - unreleased
+## 0.4.2 - 2026-12-19
 
 ### Fixed
 - Map card: zone names no longer pile on top of each other. A name that would overlap another
