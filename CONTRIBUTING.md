@@ -6,7 +6,7 @@ engineered API, so replies may be slow.
 ## Develop
 
 ```bash
-uv venv --python 3.14 && uv pip install pytest-homeassistant==2026.12.2 pytest-cov ruff
+uv venv --python 3.14 && uv pip install pytest-homeassistant==2026.12.4 pytest-cov ruff
 .venv/bin/pytest
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 ```

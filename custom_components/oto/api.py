@@ -34,6 +34,13 @@ class OtoAuthError(Exception):
     """Sign-in rejected."""
 
 
+def _expect_list(data: Any, what: str) -> list[dict[str, Any]]:
+    """An unexpected body is an error: an empty list would read as "everything was deleted"."""
+    if not isinstance(data, list):
+        raise OtoApiError(f"{what}: unexpected response")
+    return data
+
+
 class OtoApiError(Exception):
     """Any other API failure."""
 
@@ -109,11 +116,11 @@ class OtoClient:
     async def async_devices(self) -> list[dict[str, Any]]:
         await self._async_headers()
         data = await self._async_get(f"{EMS}/account/{self.uid}/devices", "devices")
-        return data if isinstance(data, list) else []
+        return _expect_list(data, "devices")
 
     async def async_zones(self, device_id: str) -> list[dict[str, Any]]:
         data = await self._async_get(f"{EMS}/account/{self.uid}/device/{device_id}/zones", "zones")
-        return data if isinstance(data, list) else []
+        return _expect_list(data, "zones")
 
     async def async_status(self, device_id: str) -> dict[str, Any]:
         data = await self._async_get(f"{EMS}/device/{device_id}/status", "status")

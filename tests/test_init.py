@@ -13,7 +13,7 @@ from pytest_homeassistant.common import async_fire_time_changed
 
 from custom_components.oto import async_remove_config_entry_device
 from custom_components.oto.api import OtoApiError, OtoAuthError
-from custom_components.oto.const import DOMAIN
+from custom_components.oto.const import DOMAIN, EMS, IDENTITY_TOOLKIT
 from custom_components.oto.diagnostics import async_get_config_entry_diagnostics
 
 from .conftest import DEVICE_ID, EMAIL, PASSWORD, UID, load
@@ -109,6 +109,37 @@ async def test_zone_removed_in_app_reloads_and_cleans_up(hass, cloud, loaded):
     assert ent_reg.async_get(f"sensor.{PREFIX}_side_bed_last_run") is None
     assert ent_reg.async_get(f"button.{PREFIX}_water_now_side_bed") is None
     assert ent_reg.async_get(f"sensor.{PREFIX}_front_lawn_last_run")
+
+
+async def test_unexpected_zone_body_keeps_entities(hass, aioclient_mock, entry):
+    """Runs the real client: a malformed zone list is a failed update, not deleted zones."""
+
+    def mock_cloud(zones):
+        aioclient_mock.clear_requests()
+        aioclient_mock.post(f"{IDENTITY_TOOLKIT}/accounts:signInWithPassword", json=load("login.json"))
+        aioclient_mock.get(f"{EMS}/account/{UID}/devices", json=load("devices.json"))
+        aioclient_mock.get(f"{EMS}/account/{UID}/device/{DEVICE_ID}/zones", json=zones)
+        aioclient_mock.get(f"{EMS}/device/{DEVICE_ID}/status", json=load("status_idle.json"))
+        aioclient_mock.get(f"{EMS}/account/{UID}/events", json=load("events.json"))
+
+    mock_cloud(load("zones.json"))
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    ent_reg = er.async_get(hass)
+    before = {e.entity_id for e in er.async_entries_for_config_entry(ent_reg, entry.entry_id)}
+    zone_entity = f"sensor.{PREFIX}_front_lawn_last_run"
+    assert zone_entity in before
+
+    mock_cloud({"message": "try later"})
+    for _ in range(15):  # the zone list refreshes every 15 polls
+        await _tick(hass)
+    assert hass.states.get(zone_entity).state == STATE_UNAVAILABLE
+    assert {e.entity_id for e in er.async_entries_for_config_entry(ent_reg, entry.entry_id)} == before
+
+    mock_cloud(load("zones.json"))
+    await _tick(hass)
+    assert hass.states.get(zone_entity).state != STATE_UNAVAILABLE
 
 
 async def test_remove_device(hass, loaded):

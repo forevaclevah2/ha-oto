@@ -1,5 +1,7 @@
 """The HTTP client against mocked OtO endpoints."""
 
+import json
+
 import pytest
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -52,6 +54,25 @@ async def test_non_json_is_api_error(hass, aioclient_mock, client):
     aioclient_mock.post(SIGN_IN, status=502, text="<html>Bad gateway</html>")
     with pytest.raises(OtoApiError):
         await client.async_login()
+
+
+@pytest.mark.parametrize("body", [{"message": "try later"}, None, "oops"])
+async def test_unexpected_list_body_is_api_error(hass, aioclient_mock, client, body):
+    aioclient_mock.post(SIGN_IN, json=load("login.json"))
+    aioclient_mock.get(f"{EMS}/account/{UID}/devices", text=json.dumps(body))
+    aioclient_mock.get(f"{EMS}/account/{UID}/device/{DEVICE_ID}/zones", text=json.dumps(body))
+    with pytest.raises(OtoApiError, match="^devices: unexpected response$"):
+        await client.async_devices()
+    with pytest.raises(OtoApiError, match="^zones: unexpected response$"):
+        await client.async_zones(DEVICE_ID)
+
+
+async def test_empty_list_is_valid(hass, aioclient_mock, client):
+    aioclient_mock.post(SIGN_IN, json=load("login.json"))
+    aioclient_mock.get(f"{EMS}/account/{UID}/devices", json=[])
+    aioclient_mock.get(f"{EMS}/account/{UID}/device/{DEVICE_ID}/zones", json=[])
+    assert await client.async_devices() == []
+    assert await client.async_zones(DEVICE_ID) == []
 
 
 async def test_errors_do_not_leak_ids(hass, aioclient_mock, client):

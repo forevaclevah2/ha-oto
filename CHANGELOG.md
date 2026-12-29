@@ -3,6 +3,16 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org); the version
 in `manifest.json` matches the release tag.
 
+## 0.4.3 - 2026-12-28
+
+### Fixed
+- An unexpected reply from the OtO cloud to the zone or device list no longer counts as "all
+  deleted", which removed the zone entities. It is now treated as a failed update, and the
+  entities stay until the next good reply. Thanks to @frenck for the report.
+
+### Changed
+- CI: newer pytest-homeassistant, which pins a matching Bluetooth library.
+
 ## 0.4.2 - 2026-12-19
 
 ### Fixed
